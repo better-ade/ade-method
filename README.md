@@ -36,8 +36,8 @@ context store to `.ade/context/`, `templates/standards.md` to `docs/standards.md
 `ade.json`; it never overwrites a file you have, and records the tag in `.ade/method-version`.
 
 ```bash
-ade init                          # the tag ade pins (ade 0.2.8: v2.1.0)
-ADE_METHOD_REF=v2.2.0 ade init    # the latest release
+ade init                          # the tag your installed ade pins
+ADE_METHOD_REF=<tag> ade init     # any release tag, such as v2.3.0, the latest
 ```
 
 ## Migrating from v1
