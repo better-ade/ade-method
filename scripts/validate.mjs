@@ -48,5 +48,9 @@ if (reg && typeof reg === "object") {
 if (reg?.rules && existsSync(join(ROOT, reg.rules)) && !read(join(ROOT, reg.rules)).replace(/\s+/g, " ")
   .includes("**Commit as the user.** AI attribution in commits and PRs follows the project's setting (`HUB_AI_ATTRIBUTION`; off unless the owner turns it on)."))
   fail(reg.rules, 'the "Commit as the user" rule must name the project\'s setting, HUB_AI_ATTRIBUTION');
+// skills are installed only on the owner's yes (owner decision 2026-11-30, story M3)
+if (reg?.rules && existsSync(join(ROOT, reg.rules)) && !read(join(ROOT, reg.rules)).replace(/\s+/g, " ")
+  .includes("installed only after the owner says yes"))
+  fail(reg.rules, 'the Cost rule must say a skill, plugin or specialist is installed only after the owner says yes');
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 console.log(`ok: ${reg.core_roles.length} core roles`);

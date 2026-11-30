@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rule: a skill, plugin or specialist is installed only after the owner says yes; the coordinator names it and says why (story M3). `scripts/validate.mjs` checks it.
 - Specialists come from ade-agent-registry v1.1.0 (adds `forward-deployed`), the tag ade-cli already reads.
 
 ## 2.2.0
