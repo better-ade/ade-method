@@ -53,7 +53,10 @@ not Done.
 
 ## 4. Cost
 - Load only what the task needs: the core roles are always here; specialists come from ade-agent-registry and
-  on-demand BMAD skills are installed only when a task calls for them.
+  on-demand BMAD skills load only when a task calls for them.
+- **Ask before installing.** When a task seems to need a skill, plugin or specialist that isn't installed, the
+  coordinator names it, says why, and asks; it is installed only after the owner says yes. A no is fine: the work goes
+  on without it.
 - One or two agents at a time. The smaller model for routine work and medium review. The coordinator and the builder
   run on the models the owner picks (any provider); the default is Anthropic Opus 5.5.
 - Keep stories small: at most about 10 acceptance criteria, each named by its test; fewer is better. Split anything bigger.
