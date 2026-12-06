@@ -1,1 +1,2 @@
 - 2026-11-30 M3 ask before installing (medium): review PASS on 2fc51cd, reviewer gate node scripts/validate.mjs exit 0 ("ok: 4 core roles").
+- 2026-12-06 M4, M5 (low): review PASS on 2014f65, reviewer gate node scripts/validate.mjs exit 0 ("ok: 4 core roles"); each guarded phrase fails validate when broken.

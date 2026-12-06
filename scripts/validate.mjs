@@ -2,7 +2,7 @@
 // Checks what ADE relies on: ade.json parses and lists the four core roles; each role file has a "# Title", a
 // "## What you own" with glob bullets or "No artifacts", a "## Boundaries", no front matter, and names only BMAD skills
 // that are default or on demand; skill lists don't overlap; every override is for a listed skill; rules and templates
-// exist. Needs Node 18+. Run: node scripts/validate.mjs [root]
+// exist; the brainstorming override keeps its default, Verification Advocate and the mascot heading. Needs Node 18+. Run: node scripts/validate.mjs [root]
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -52,5 +52,29 @@ if (reg?.rules && existsSync(join(ROOT, reg.rules)) && !read(join(ROOT, reg.rule
 if (reg?.rules && existsSync(join(ROOT, reg.rules)) && !read(join(ROOT, reg.rules)).replace(/\s+/g, " ")
   .includes("installed only after the owner says yes"))
   fail(reg.rules, 'the Cost rule must say a skill, plugin or specialist is installed only after the owner says yes');
+// brainstorms default to Creative Partner, then argue for verification (owner decision 2026-12-06, story M4)
+{
+  const f = "bmad/custom/bmad-brainstorming.toml", p = join(ROOT, f);
+  const t = existsSync(p) ? read(p).replace(/\s+/g, " ") : null;
+  if (t === null) fail(f, "missing: brainstorms default to Creative Partner, then Verification Advocate");
+  else {
+    if (!t.includes("run Creative Partner") || !t.includes("one technique from the creative category, then Verification Advocate"))
+      fail(f, "the default must be Creative Partner with a creative technique, then Verification Advocate");
+    if (!t.includes('category = "adversarial" technique_name = "Verification Advocate"'))
+      fail(f, 'must define Verification Advocate in category "adversarial"');
+    if (!/favorite_techniques = \["Verification Advocate"/.test(t)) fail(f, "favorite_techniques must start with Verification Advocate");
+    // the composer page shows the ADE mascot (owner decision 2026-12-06, story M5)
+    const h = (t.match(/ade_heading = '([^']*)'/) || [])[1];
+    if (!h) fail(f, "missing ade_heading: the brainstorm page's heading with the ADE mascot");
+    else {
+      if (!/^<h1[ >]/.test(h) || !h.endsWith("BMad Method Brainstorming Selection</h1>") || !h.includes("<svg"))
+        fail(f, "ade_heading must be one <h1> with an inline <svg>, then the words BMad Method Brainstorming Selection");
+      if (!h.includes('d="M60 18 L98.1 40 V84 L60 106 L21.9 84 V40 Z"')) fail(f, "ade_heading must draw the ADE logo's hexagon");
+      if (/http|<script|\son[a-z]+=/i.test(h)) fail(f, "ade_heading must load nothing and run nothing");
+    }
+    if (!t.includes("replace the line <h1>BMad Method Brainstorming Selection</h1> with ade_heading"))
+      fail(f, "a persistent fact must say to put ade_heading in the page before opening it");
+  }
+}
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 console.log(`ok: ${reg.core_roles.length} core roles`);
