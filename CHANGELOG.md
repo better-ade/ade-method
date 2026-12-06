@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Brainstorms default to Creative Partner: one creative technique, then a new adversarial technique, Verification Advocate, which asks how each idea would be proven (story M4). `scripts/validate.mjs` checks it.
+- The brainstorm page shows the ADE mascot in its heading (story M5). `scripts/validate.mjs` checks it.
 
 ## 2.3.0
 
