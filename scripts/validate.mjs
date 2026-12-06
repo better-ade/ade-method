@@ -2,7 +2,7 @@
 // Checks what ADE relies on: ade.json parses and lists the four core roles; each role file has a "# Title", a
 // "## What you own" with glob bullets or "No artifacts", a "## Boundaries", no front matter, and names only BMAD skills
 // that are default or on demand; skill lists don't overlap; every override is for a listed skill; rules and templates
-// exist. Needs Node 18+. Run: node scripts/validate.mjs [root]
+// exist; the brainstorming override keeps its default and Verification Advocate. Needs Node 18+. Run: node scripts/validate.mjs [root]
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -52,5 +52,18 @@ if (reg?.rules && existsSync(join(ROOT, reg.rules)) && !read(join(ROOT, reg.rule
 if (reg?.rules && existsSync(join(ROOT, reg.rules)) && !read(join(ROOT, reg.rules)).replace(/\s+/g, " ")
   .includes("installed only after the owner says yes"))
   fail(reg.rules, 'the Cost rule must say a skill, plugin or specialist is installed only after the owner says yes');
+// brainstorms default to Creative Partner, then argue for verification (owner decision 2026-12-06, story M4)
+{
+  const f = "bmad/custom/bmad-brainstorming.toml", p = join(ROOT, f);
+  const t = existsSync(p) ? read(p).replace(/\s+/g, " ") : null;
+  if (t === null) fail(f, "missing: brainstorms default to Creative Partner, then Verification Advocate");
+  else {
+    if (!t.includes("run Creative Partner") || !t.includes("one technique from the creative category, then Verification Advocate"))
+      fail(f, "the default must be Creative Partner with a creative technique, then Verification Advocate");
+    if (!t.includes('category = "adversarial" technique_name = "Verification Advocate"'))
+      fail(f, 'must define Verification Advocate in category "adversarial"');
+    if (!/favorite_techniques = \["Verification Advocate"/.test(t)) fail(f, "favorite_techniques must start with Verification Advocate");
+  }
+}
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 console.log(`ok: ${reg.core_roles.length} core roles`);

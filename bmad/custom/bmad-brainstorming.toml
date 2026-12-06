@@ -1,0 +1,11 @@
+# ADE overrides for bmad-brainstorming (copied into a project's _bmad/custom/). Story M4; see rules.md sections 1 and 2.
+[workflow]
+persistent_facts = [
+  "ADE default: when the person names no stance and no techniques, run Creative Partner (trade ideas with them) with this batch, in order: one technique from the creative category, then Verification Advocate. Start with it instead of the composer page; say the default in one line and offer the page for any other stance or batch.",
+]
+favorite_techniques = ["Verification Advocate"]
+
+[[workflow.additional_techniques]]
+category = "adversarial"
+technique_name = "Verification Advocate"
+description = "Argue for verification: for each idea, name the test or evidence that would prove it works and what Done looks like. Attack any idea that has none; rework it until it can be checked, or set it aside."
