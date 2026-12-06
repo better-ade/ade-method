@@ -31,3 +31,6 @@ A new `bmad/custom/bmad-brainstorming.toml`:
 
 ## Out of scope
 Changing the vendored skill or its technique library; the hub's picker for converging (ade-brain story PK1).
+
+## Verification
+Reviewer, 2026-12-06: `node scripts/validate.mjs` -> "ok: 4 core roles", exit 0. On a scratch copy, breaking each guarded phrase (default, category, favourite, ade_heading, hexagon, fact, words, script, on-attribute, http) made validate exit 1.
