@@ -37,7 +37,7 @@ context store to `.ade/context/`, `templates/standards.md` to `docs/standards.md
 
 ```bash
 ade init                          # the tag your installed ade pins
-ADE_METHOD_REF=<tag> ade init     # any release tag, such as v2.3.0, the latest
+ADE_METHOD_REF=<tag> ade init     # any release tag, such as v2.4.0, the latest
 ```
 
 ## Migrating from v1
